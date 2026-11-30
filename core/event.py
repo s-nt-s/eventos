@@ -1241,6 +1241,8 @@ def find_book_category(name: str, description: str, default: Category):
         r"Edmond Jab[eèé]s",
         r"Defender el [AÁ]lamo",
         r"Rainer Maria Rilke",
+        r"Abel Humanes",
+        (r"po[eé]tica", r"Antolog[ií]a"),
         flags=re.I
     ):
         return Category.POETRY
@@ -1342,6 +1344,7 @@ def find_book_category(name: str, description: str, default: Category):
         return Category.NARRATIVE
     if re_or(
         txt,
+        r"Jos[ée] Javier Esparza",
         r"Psicoanalítico|psicoanálisis",
         r"Almudena de Arteaga",
         r"Leopoldo L[oó]pez Gil",
@@ -1372,6 +1375,7 @@ def find_book_category(name: str, description: str, default: Category):
         r"Juana Sánchez-Gey",
         r"Jesús Sánchez-Gómez Llorca",
         r"Lidia Falcón",
+        r"Mercedes Temboury",
         flags=re.I
     ):
         return Category.SPAM

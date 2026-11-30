@@ -266,7 +266,7 @@ def _find_category(url: str, title: str, soup: Tag, inf: dict):
         return Category.WORKSHOP
     if re_or(
         full_title,
-        r"Presentaci[oó]n de la obra po[eé]tica",
+        r"(obra|acci[oó]n) po[eé]tica",
         flags=re.I
     ):
         return Category.POETRY
@@ -306,6 +306,7 @@ def _find_category(url: str, title: str, soup: Tag, inf: dict):
         "ensayo",
         "novela",
         "libro",
+        "de la mano de sus editores",
         flags=re.I
     ):
         return find_book_category(full_title, desc, Category.LITERATURE)

@@ -267,6 +267,7 @@ class CasaAmerica(Base):
             return Category.POETRY
         if re_or(
             tit,
+            r"premios?\b.*\b20\d{2}",
             r"Premios Archiletras",
             r"Bar[oó]metro Empresarial",
             r"Gala (del|de los) Premios?",

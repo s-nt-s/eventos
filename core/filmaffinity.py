@@ -281,6 +281,18 @@ class FilmAffinityApi:
             (846837, 2026, "O Filho da Puta", "Son of a Bitch"),
             (811234, (2026, 2023), "Mu-Ki-Ra"),
             (906872, 2026, "La Violinista", "La violinista"),
+            (875260, 2026, "Hermanas"),
+            (363494, 1997, "Nowhere"),
+            (360396, 2025, "Good Home", "Dom dobry", " Hogar dulce hogar"),
+            (273375, 2024, "Memoria implacable", "Marichi Tukulpan"),
+            (594641, 2025, "Ministranci", "Los monaguillos"),
+            (473842, 2023, "Cadiz Madrid", "Cádiz - Madriz"),
+            (172115, 2018, "Cold War"),
+            (152208, 2025, "Loss of Balance", "Utrata równowagi", "Pérdida de equilibrio"),
+            (512484, 2026, "El pez que fuma"),
+            (119599, 2023, "Los que se quedan"),
+            (937270, 1986, "Dentro del laberinto"),
+            (393847, 2003, "Cuídate de mí"),
         )
         need_year: set[int] = {425836, 167195}
         for k, y, *tt in TITLES:

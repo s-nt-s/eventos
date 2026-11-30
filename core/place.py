@@ -398,6 +398,8 @@ class Place:
             return Places.TEATRO_MONUMENTAL.value
         if re_or(name, "teatro fern[áa]n g[oó]mez", flags=re.I):
             return Places.TEATRO_FERNAN_GOMEZ.value
+        if re_or(name, r"biblioteca\b.*\bJos[ée] Luis Sampedro", flags=re.I):
+            return Places.BIBLIOTECA_SAMPEDRO.value
         if re_or(
             name,
             r"librer[ií]a parent\(?h\)?esis",
@@ -600,6 +602,16 @@ class Place:
             flags=re.I
         )):
             return Places.CCOO.value
+        if re_or(
+            name,
+            r"contrabandos",
+            flags=re.I
+        ) and re_or(
+            address,
+            r"amparo",
+            flags=re.I
+        ):
+            return Places.LIBRERIA_CONTRABANDOS.value
         if re_or(
             name,
             r"casa asia",
@@ -1304,4 +1316,18 @@ class Places(Enum):
         map="https://maps.app.goo.gl/CD1WWixbgWqNnLfc9",
         address="Ronda de Toledo, 1, Centro, 28005 Madrid",
         latlon="40.40700873736715,-3.7096420711404505",
+    )
+    BIBLIOTECA_SAMPEDRO = Place(
+        name="Biblioteca José Luis Sampedro",
+        map="https://maps.app.goo.gl/T8feaPbExBx9VYRM7",
+        address="Calle Felipe el Hermoso, 4, Chamberí, 28010 Madrid",
+        latlon="40.43545801442272,-3.699637713660011",
+        zone="Iglesia"
+    )
+    LIBRERIA_CONTRABANDOS = Place(
+        name="Librería Contrabandos",
+        map="https://maps.app.goo.gl/uhbqDGET2gtL1oxb6",
+        address="C. del Amparo, 76, Centro, 28012 Madrid",
+        latlon="40.40781021833155,-3.701553842355918",
+        zone="Lavapiés"
     )

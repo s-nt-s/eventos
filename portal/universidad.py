@@ -405,7 +405,7 @@ class Universidad(Base):
             price = self.__find_price(link, e)
             if None not in (self.__max_price, price) and price > self.__max_price:
                 continue
-            category = self.__find_category(link, e)
+            category = self.__find_category(link, e, place)
             img = self.__find_img(link, e)
             info = self.__get_info(link)
             event = Event(
@@ -467,9 +467,10 @@ class Universidad(Base):
         )
         return p
 
-    def __find_category(self, link: str, e: IcsEventWrapper) -> Category:
+    def __find_category(self, link: str, e: IcsEventWrapper, place: Place) -> Category:
         if re_or(
             e.SUMMARY,
+            r"entrega\b.*\bde premios",
             r" \(Online\)$",
             r"Acto de Graduaci[oó]n",
             r"Graduaci[oó]n(es)? de",
@@ -672,6 +673,8 @@ class Universidad(Base):
             "y online",
             flags=re.I
         ):
+            return Category.CONFERENCE
+        if place == Places.BIBLIOTECA_SAMPEDRO.value:
             return Category.CONFERENCE
         logger.critical(str(CategoryUnknown(link, f"categories={categories} {e}")))
         return Category.UNKNOWN

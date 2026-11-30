@@ -455,6 +455,7 @@ class MadConvoca(Base):
             r"Plenario villan[ao]",
             r"Consultor[ií]a energ[eé]tica",
             r"mesa ciudadana del [aá]rbol",
+            r"Consultas laborales",
         ):
             return Category.NO_EVENT
 
@@ -542,6 +543,7 @@ class MadConvoca(Base):
             "^concierto",
             "ANARKO-M[ÚU]SICA",
             r"Jazz (4|for) a cause",
+            r"ZAMBOMBA FLAMENCA",
             flags=re.I
         ):
             return Category.MUSIC

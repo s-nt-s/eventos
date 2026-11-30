@@ -225,6 +225,7 @@ def isOkPlace(p: Place | tuple[float, float] | str, address: str = None):
 
     if re_or(
         address,
+        r"<M> Las suertes",
         r"Sierra Norte",
         r"FS Rho Centro",
         r"Rho stazione",
