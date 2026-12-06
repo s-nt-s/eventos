@@ -86,7 +86,7 @@ class SalaEquis(Base):
         if div is None:
             raise FieldNotFound("product-\\d+", self.__w.url)
         id = "se"+div.attrs["id"].split("-")[-1]
-        name = get_text(self.select_one("h1.product_title")).title()
+        name = get_text(self.__w.soup.select_one("h1.product_title")).title()
         sessions = self.__find_session(name)
         if len(sessions) == 0:
             logger.debug(f"{id}[name={name}] no have sessions")
