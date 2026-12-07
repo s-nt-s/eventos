@@ -614,6 +614,16 @@ class Place:
             return Places.LIBRERIA_CONTRABANDOS.value
         if re_or(
             name,
+            r"ECOOO",
+            flags=re.I
+        ) and re_or(
+            address,
+            r"escuadra",
+            flags=re.I
+        ):
+            return Places.ECOOO.value
+        if re_or(
+            name,
             r"casa asia",
             flags=re.I
         ) and (not address or re_or(
@@ -1329,5 +1339,12 @@ class Places(Enum):
         map="https://maps.app.goo.gl/uhbqDGET2gtL1oxb6",
         address="C. del Amparo, 76, Centro, 28012 Madrid",
         latlon="40.40781021833155,-3.701553842355918",
+        zone="Lavapiés"
+    )
+    ECOOO = Place(
+        name="Ecooo",
+        map="https://maps.app.goo.gl/tSquZSWLv34EkSdUA",
+        address="C. de la Escuadra, 11, Centro, 28012 Madrid",
+        latlon="40.40996548965742,-3.700057852791529",
         zone="Lavapiés"
     )
