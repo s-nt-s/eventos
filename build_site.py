@@ -505,8 +505,29 @@ def _save(name: str, evs: list[Event | Cinema]):
 
 _save("eventos.json", eventos)
 
+
+def dump_data(name: str, evs: list[Event]):
+    if len(evs) == 0:
+        return
+    _save(f"{name}.json", evs)
+    icsevents: list[SimpleIcsEvent] = []
+    for e in evs:
+        for s in e.sessions:
+            ics = event_to_ics(NOW, e, s, None)
+            icsevents.append(ics)
+    SimpleIcsEvent.dump(f"out/{name}.ics", *icsevents)
+
+
 for c in set(e.category for e in eventos):
-    _save(f"{simplify(c)}.json", [e for e in eventos if e.category == c])
+    name = simplify(c)
+    evs = [e for e in eventos if e.category == c]
+    dump_data(name, evs)
+
+
+for d in domains.keys():
+    name = dom_simplify(d)
+    evs = [e for e in eventos if d in map(get_domain, e.iter_urls())]
+    dump_data(name, evs)
 
 
 PUBLISHDB.dump()
