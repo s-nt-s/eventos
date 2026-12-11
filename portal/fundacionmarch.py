@@ -206,6 +206,8 @@ class FundacionMarch(Base):
             "concierto": Category.MUSIC,
             "cine": Category.CINEMA,
             "proyección": Category.CINEMA,
+            "largometraje": Category.CINEMA,
+            "vídeos de artista": Category.CINEMA,
             "magia": Category.MAGIC,
             "conferencia": Category.CONFERENCE,
             "entrevista": Category.CONFERENCE,

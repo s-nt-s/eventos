@@ -473,6 +473,10 @@ class Goethe(Base):
                     return True
 
         if _has_cat(
+            "Entrega de premios",
+        ):
+            return Category.NO_EVENT
+        if _has_cat(
             r"Encuentro literario",
             r"Presentaci[oó]n de libro",
         ):

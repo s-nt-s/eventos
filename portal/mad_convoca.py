@@ -419,6 +419,7 @@ class MadConvoca(Base):
         if re_or(
             name,
             "Pelear desde el verso",
+            "poemarios?",
             flags=re.I
         ):
             return Category.POETRY
@@ -495,7 +496,14 @@ class MadConvoca(Base):
         ):
             return Category.ACTIVISM
 
-        if has_tag_or_title("kafeta", "GAME NIGHT", "Juegos de mesa", r"fiest[oó]n", "pinchada"):
+        if has_tag_or_title(
+            "kafeta",
+            "GAME NIGHT",
+            "Juegos de mesa",
+            r"fiest[oó]n",
+            "pinchada",
+            "Sarao",
+        ):
             return Category.PARTY
         if has_tag_or_title(
             "cine",
