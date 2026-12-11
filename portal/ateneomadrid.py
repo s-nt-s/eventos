@@ -260,6 +260,7 @@ class AteneoMadrid(Base):
             r"(Gala|Acto) de entrega del? premios?",
             r"^Homenaje a",
             r"Ciclo de\s*Tauromaquia",
+            r"lectura navideña",
             flags=re.I,
         ):
             return Category.NO_EVENT
