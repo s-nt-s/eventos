@@ -339,8 +339,6 @@ class MadConvoca(Base):
             return Category.CONFERENCE
         if _has_cat(r"exposiciones"):
             return Category.EXPO
-        if _has_cat(r"danza"):
-            return Category.DANCE
         if re_or(
             e.SUMMARY,
             "concierto",
@@ -766,6 +764,8 @@ class MadConvoca(Base):
             "caja de resistencia"
         ):
             return Category.ACTIVISM
+        if has_tag_or_title("danza"):
+            return Category.DANCE
         logger.critical(str(CategoryUnknown(e.url, f"{e}")))
         return Category.UNKNOWN
 
