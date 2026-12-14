@@ -288,6 +288,7 @@ class Session(NamedTuple):
 
 
 KO_IMG = (
+    'https://mad.convoca.la/fallbackimage.png',
     'https://www.circulobellasartes.com/wp-content/plugins/bb-plugin/img/pixel.png',
     'https://cdn.lacasaencendida.es/storage/40902/conversions/QBjURc0yKs3fbh9cx3B8Gy88rFTwAx-metaQ29tcHJlbmRlciA1LmpwZw==--detail.jpg',
     'https://www.madrid.es/UnidadesDescentralizadas/DistritoVillaverde/Actividades/Agata/Eventos/ficheros/D%C3%ADadeEuropa_Cartel%20peliculas.png',
