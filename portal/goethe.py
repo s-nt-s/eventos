@@ -484,6 +484,7 @@ class Goethe(Base):
         if _has_cat(
             "Debate",
             "Coloquio",
+            "Charla",
             "conferencia",
             r"presentaci[oó]n",
             "Seminario",

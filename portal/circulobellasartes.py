@@ -386,6 +386,12 @@ def _find_category(url: str, title: str, soup: Tag, inf: dict):
         flags=re.I
     ):
         return find_book_category(full_title, desc, Category.LITERATURE)
+    if re_or(
+        full_title,
+        r"mag[ií]a",
+        flags=re.I
+    ):
+        return Category.MAGIC
     logger.critical(str(CategoryUnknown(url, "")))
     return Category.UNKNOWN
 

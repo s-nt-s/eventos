@@ -937,6 +937,7 @@ class MadridDestino(Base):
             return Category.WORKSHOP
         if re_or(
             pt,
+            r"^conciertos?",
             r"conciertos? de",
             r"banda sinf[oó]nica",
             r"orquesta y coro",
@@ -952,6 +953,7 @@ class MadridDestino(Base):
             "ibermusica",
             "su nuevo disco",
             "soundset",
+            "Distritos cantan",
             flags=re.I
         ) or re_or(
             desc,
