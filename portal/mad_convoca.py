@@ -575,7 +575,7 @@ class MadConvoca(Base):
         if has_tag_or_title(
             "charlas?",
             "conversatorio",
-            "coloquio?",
+            r"coloquios?",
             r"Psicolog[ií]a en el Ateneo",
             r"Conferencias?",
         ):
