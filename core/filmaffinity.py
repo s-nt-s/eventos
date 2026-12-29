@@ -293,6 +293,7 @@ class FilmAffinityApi:
             (119599, 2023, "Los que se quedan"),
             (937270, 1986, "Dentro del laberinto"),
             (393847, 2003, "Cuídate de mí"),
+            (757838, 2026, "You Can See Everything (Puedes verlo todo)", "You Can See Everything", "Puedes verlo todo")
         )
         need_year: set[int] = {425836, 167195}
         for k, y, *tt in TITLES:
